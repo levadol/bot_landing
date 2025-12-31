@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>שיחה אנונימית בטלגרם</title>
+  <meta name="description" content="בוט לשיחה אנונימית בטלגרם – פשוט, בטוח ומהיר להתחיל." />
+
+  <style>
+    :root{
+      --bg1:#0b1220;
+      --bg2:#0f1b33;
+      --card:#0e1a31cc;
+      --text:#eaf0ff;
+      --muted:#b8c4e6;
+      --accent:#6ea8fe;
+      --accent2:#7cdbb6;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, "Noto Sans Hebrew", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 80% 10%, rgba(110,168,254,.25), transparent 60%),
+        radial-gradient(900px 520px at 20% 20%, rgba(124,219,182,.18), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .wrap{
+      width:min(980px, 100%);
+      display:grid;
+      gap:22px;
+      grid-template-columns: 1.2fr .8fr;
+    }
+
+    @media (max-width: 860px){
+      .wrap{grid-template-columns: 1fr;}
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      padding: 26px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      color: var(--muted);
+      background: rgba(255,255,255,.04);
+      font-size: 14px;
+      letter-spacing:.2px;
+    }
+
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 6px rgba(110,168,254,.12);
+    }
+
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.1;
+    }
+
+    p{
+      margin:0 0 14px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .ctaRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top: 18px;
+      align-items:center;
+    }
+
+    .btn{
+      appearance:none;
+      border:0;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      letter-spacing:.2px;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+      user-select:none;
+      white-space:nowrap;
+    }
+
+    .btnPrimary{
+      color: #08101f;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 14px 35px rgba(110,168,254,.22);
+    }
+    .btnPrimary:hover{ transform: translateY(-1px); box-shadow: 0 18px 42px rgba(110,168,254,.28); }
+    .btnPrimary:active{ transform: translateY(0px); }
+
+    .btnGhost{
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .btnGhost:hover{ transform: translateY(-1px); }
+
+    .small{
+      font-size: 13px;
+      color: rgba(234,240,255,.72);
+    }
+
+    .list{
+      display:grid;
+      gap:12px;
+      margin-top:16px;
+    }
+
+    .item{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding: 14px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.04);
+    }
+
+    .icon{
+      flex: 0 0 auto;
+      width:38px;height:38px;
+      border-radius: 14px;
+      display:grid;
+      place-items:center;
+      background: rgba(110,168,254,.12);
+      border:1px solid rgba(110,168,254,.22);
+    }
+
+    .item h3{
+      margin:0 0 4px;
+      font-size: 16px;
+    }
+    .item p{
+      margin:0;
+      font-size: 14px;
+      color: rgba(234,240,255,.75);
+    }
+
+    .sideTitle{
+      margin:0 0 10px;
+      font-size: 18px;
+    }
+
+    .faq{
+      display:grid;
+      gap:10px;
+      margin-top: 10px;
+    }
+
+    details{
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.04);
+      padding: 12px 14px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight: 700;
+      color: var(--text);
+    }
+    details p{ margin-top:10px; }
+
+    footer{
+      margin-top: 18px;
+      color: rgba(234,240,255,.55);
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <!-- Left / Main -->
+    <section class="card">
+      <div class="badge"><span class="dot"></span>בוט לשיחה אנונימית בטלגרם</div>
+
+      <h1>מדברים חופשי. נשארים אנונימיים.</h1>
+      <p>
+        משעמם לכם? בא לדבר עם מישהו?
+שיחה אנונימית, חופשית וזמינה תמיד.
+      </p>
+
+      <div class="ctaRow">
+        <!-- TODO: שימו כאן את הקישור לבוט שלכם -->
+        <a class="btn btnPrimary" href="https://t.me/anonschattbot" target="_blank" rel="noopener">
+          לפתוח את הבוט בטלגרם
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a class="btn btnGhost" href="#how">
+          איך זה עובד?
+        </a>
+
+        <span class="small">לא צריך הרשמה • עובד מייד</span>
+      </div>
+
+      <div id="how" class="list">
+        <div class="item">
+          <div class="icon">①</div>
+          <div>
+            <h3>נכנסים לבוט</h3>
+            <p>לוחצים על הכפתור ומתחילים צ׳אט בטלגרם.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="icon">②</div>
+          <div>
+            <h3>שולחים הודעה אנונימית</h3>
+            <p>כותבים את ההודעה — בלי לחשוף שם או פרטים אישיים.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="icon">③</div>
+          <div>
+            <h3>מקבלים תשובה</h3>
+            <p>הכול נשאר בתוך טלגרם, בצורה נוחה ומהירה.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        טיפ: הימנעו משליחת מידע אישי. אם משהו גורם לכם לאי־נוחות — השתמשו באפשרות תלונה/דיווח כדי לעזור לנו לשמור על שיח בטוח ונעים.
+      </footer>
+    </section>
+
+    <!-- Right / Side -->
+    <aside class="card">
+      <h2 class="sideTitle">למה זה שימושי?</h2>
+      <p>
+        מתאים לשאלות רגישות, פידבק כנה, תקשורת בלי מבוכה —
+        ובכל מצב שבו עדיף להישאר אנונימיים.
+      </p>
+
+      <div class="faq">
+        <details>
+          <summary>האם זה באמת אנונימי?</summary>
+          <p>
+            הבוט מיועד לשיחה אנונימית. עדיין מומלץ לא לשלוח פרטים אישיים, ולהתנהל בזהירות.
+          </p>
+        </details>
+
+        <details>
+          <summary>איך מתחילים?</summary>
+          <p>
+            פשוט לוחצים על “לפתוח את הבוט בטלגרם” ומתחילים שיחה.
+          </p>
+        </details>
+
+        <details>
+          <summary>האם זה בחינם?</summary>
+          <p>
+            רוצים לבחור עם מי לשוחח? מנוי פרימיום מאפשר חיפוש לפי מין.
+          </p>
+        </details>
+        <details>
+          <summary>למה יש אפשרות תלונה / דיווח?</summary>
+          <p>
+            חשוב לנו שהשיחה בבוט תהיה בטוחה ונעימה לכולם. אם קיבלתם הודעה פוגענית, מטרידה או לא מתאימה — אפשר להגיש תלונה/דיווח.
+            הדיווחים עוזרים לנו לזהות התנהגות בעייתית, לשפר את המערכת ולפעול נגד מי שמפר את הכללים.
+          </p>
+        </details>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
